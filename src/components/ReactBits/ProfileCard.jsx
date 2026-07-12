@@ -427,8 +427,7 @@ const ProfileCardComponent = ({
         <section
           className="grid relative overflow-hidden backface-hidden"
           style={{
-            height: '80svh',
-            maxWidth: '100%',
+            width: '100%',
             maxHeight: '540px',
             aspectRatio: '0.718',
             borderRadius: cardRadius,
@@ -558,12 +557,12 @@ const ProfileCardComponent = ({
                 pointerEvents: 'none'
               }}
             >
-              <div className="w-full absolute flex flex-col" style={{ top: '3em', display: 'flex', gridArea: 'auto' }}>
+              <div className="w-full absolute flex flex-col" style={{ top: '24px', display: 'flex', gridArea: 'auto' }}>
                 <h3
                   className="font-semibold m-0"
                   style={{
                     fontSize: 'min(5svh, 3em)',
-                    backgroundImage: 'linear-gradient(to bottom, #0f1, #1e3a8a)',
+                    backgroundImage: 'linear-gradient(to bottom, #3B82F6, #3B82F6)',
                     backgroundSize: '1em 1.5em',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
@@ -583,7 +582,7 @@ const ProfileCardComponent = ({
                     top: '-12px',
                     fontSize: '16px',
                     margin: '0 auto',
-                    backgroundImage: 'linear-gradient(to bottom, #fff, #1e3a8a)',
+                    backgroundImage: 'linear-gradient(to bottom, #3B82F6, #3B82F6)',
                     backgroundSize: '1em 1.5em',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
