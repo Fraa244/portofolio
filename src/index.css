@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Tailwind v4 defaultnya dark mode ngikutin OS (prefers-color-scheme).
+   Baris ini bikin dark mode dikontrol manual lewat class ".dark" di <html>,
+   supaya tombol "Dark Mode" di Navbar bisa kerja. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@keyframes gerakMuter {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation: gerakMuter 75s linear infinite;
+}
+
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll-snap: scroll dikit langsung "lompat" halus ke section berikutnya.
+   Sengaja cuma diaktifin dari layar >=1024px (lg) ke atas -- di HP/tablet,
+   konten sering di-stack jadi lebih tinggi dari satu layar (misal Featured
+   Projects dengan 4 card numpuk vertikal), jadi scroll-snap malah bikin
+   kejebak/gak nyaman. Di layar besar risiko itu jauh lebih kecil.  */
+@media (min-width: 1024px) {
+  html {
+    scroll-snap-type: y mandatory;
+    /* Biar section gak ketutupan Navbar (fixed) pas berhenti nge-snap */
+    scroll-padding-top: 80px;
+  }
+}
+
+.snap-section {
+  scroll-snap-align: start;
+}
