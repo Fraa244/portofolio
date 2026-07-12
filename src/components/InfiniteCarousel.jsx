@@ -48,6 +48,16 @@ export default function InfiniteCarousel({ onProjectSelect }) {
   const [dragConstraints, setDragConstraints] = useState({ left: 0, right: 0 });
   const [isDragging, setIsDragging] = useState(false);
   
+  useEffect(() => {
+    const reset = () => setIsDragging(false);
+    window.addEventListener('pointerup', reset);
+    window.addEventListener('pointercancel', reset);
+    return () => {
+      window.removeEventListener('pointerup', reset);
+      window.removeEventListener('pointercancel', reset);
+    };
+  }, []);
+  
   const x = useMotionValue(0);
 
   const speed = 0.8; 
