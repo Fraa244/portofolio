@@ -1,7 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion, useMotionValue, useAnimationFrame } from 'framer-motion';
 
-// Master data samakan dengan App.jsx (atau sesuaikan dengan kebutuhanmu)
 const carouselProjects = [
   { id: 1, title: "Fake Design Project", desc: "A collection of creative works, digital designs, and development projects showcasing design thinking, technical skills, and attention to detail.", img: "/images/DESIGN 1.webp", isManipulation: false },
     { id: 2, title: "Photo Manipulation Project", desc: "A collection of creative works, digital designs, and development projects showcasing design thinking, technical skills, and attention to detail.", beforeImg: "/images/BEFORE 1.webp", afterImg: "/images/AFTER 1.webp", isManipulation: true },
@@ -41,7 +40,6 @@ const carouselProjects = [
 ];
 
 export default function InfiniteCarousel({ onProjectSelect }) {
-  // Kita duplikasi datanya agar efek infinite scroll-nya tidak patah/putus saat di-drag jauh
   const duplicatedProjects = [...carouselProjects, ...carouselProjects, ...carouselProjects];
   
   const containerRef = useRef(null);
@@ -50,19 +48,15 @@ export default function InfiniteCarousel({ onProjectSelect }) {
   const [dragConstraints, setDragConstraints] = useState({ left: 0, right: 0 });
   const [isDragging, setIsDragging] = useState(false);
   
-  // Menggunakan useMotionValue untuk mengontrol posisi X secara presisi baik saat auto-play maupun drag
   const x = useMotionValue(0);
 
-  // Kecepatan jalan otomatis (makin besar angkanya, makin kencang jalannya)
   const speed = 0.8; 
 
-  // Menghitung batasan drag berdasarkan lebar track kontainer
   useEffect(() => {
     if (trackRef.current && containerRef.current) {
       const trackWidth = trackRef.current.scrollWidth;
       const containerWidth = containerRef.current.offsetWidth;
       
-      // Mengatur batas maksimum user boleh narik ke kiri dan ke kanan
       setDragConstraints({
         left: -(trackWidth - containerWidth),
         right: 0
@@ -70,16 +64,10 @@ export default function InfiniteCarousel({ onProjectSelect }) {
     }
   }, [duplicatedProjects.length]);
 
-  // Loop Animasi Otomatis (Akan BERHENTI saat user sedang melakukan DRAG)
   useAnimationFrame(() => {
-    if (isDragging) return; // Jika sedang ditarik user, matikan auto-play jalannya
 
     let currentX = x.get();
-    currentX -= speed; // Mengurangi nilai X agar track bergerak ke kiri otomatis
 
-    // SYSTEM RESET LOOP INFINITE:
-    // Jika track sudah bergeser sejauh 1/3 dari total panjang track (karena kita duplikasi 3x lipat),
-    // kembalikan posisinya ke titik 0 secara instan tanpa ketahuan oleh mata user.
     if (trackRef.current) {
       const oneThirdWidth = trackRef.current.scrollWidth / 3;
       if (currentX <= -oneThirdWidth) {
@@ -90,7 +78,6 @@ export default function InfiniteCarousel({ onProjectSelect }) {
     x.set(currentX);
   });
 
-  // Fungsi penyeimbang posisi saat user melepaskan tarikan (Drag End)
   const handleDragEnd = () => {
     setIsDragging(false);
     
@@ -98,18 +85,12 @@ export default function InfiniteCarousel({ onProjectSelect }) {
       const oneThirdWidth = trackRef.current.scrollWidth / 3;
       const currentX = x.get();
       
-      // KALIBRASI MATEMATIKA UTAMA:
-      // Menggunakan operasi Modulo (%) agar posisi X setelah di-drag berapapun jauhnya,
-      // otomatis dipaksa kembali masuk ke rentang zona 0 sampai -oneThirdWidth secara instan.
       let calibratedX = currentX % oneThirdWidth;
       
-      // Jika hasilnya positif (user narik ke kanan), ubah jadi koordinat minus pasangannya
-      // agar track tidak melompat ke posisi awal secara kasar.
       if (calibratedX > 0) {
         calibratedX -= oneThirdWidth;
       }
       
-      // Suntikkan posisi baru hasil kalibrasi ke Framer Motion
       x.set(calibratedX);
     }
   };
@@ -123,18 +104,17 @@ export default function InfiniteCarousel({ onProjectSelect }) {
       <motion.div
         ref={trackRef}
         style={{ x }}
-        drag="x" // Mengizinkan drag hanya pada sumbu horizontal (kiri-kanan)
-        dragConstraints={dragConstraints} // Mengunci agar tarikan tidak bablas keluar batas
-        dragElastic={0.1} // Memberikan efek membal elastis di ujung tarikan
-        onDragStart={() => setIsDragging(true)} // Deteksi saat mulai ditarik
-        onDragEnd={handleDragEnd} // Deteksi saat tarikan dilepas
+        drag="x" 
+        dragConstraints={dragConstraints} 
+        dragElastic={0.1} 
+        onDragStart={() => setIsDragging(true)} 
+        onDragEnd={handleDragEnd} 
         className="flex gap-6 w-max px-4"
       >
         {duplicatedProjects.map((project, idx) => (
           <div
             key={`carousel-${project.id}-${idx}`}
             onClick={() => {
-              // Hanya picu modal detail jika user murni melakukan KLIK, bukan setelah men-DRAG/GESER
               if (!isDragging) {
                 onProjectSelect(project);
               }
@@ -146,7 +126,7 @@ export default function InfiniteCarousel({ onProjectSelect }) {
                 src={project.isManipulation ? project.afterImg : project.img} 
                 alt={project.title} 
                 className="w-full h-full object-cover"
-                draggable="false" // Mencegah konflik drag gambar bawaan HTML browser
+                draggable="false" 
                 loading="lazy"
               />
               {project.isManipulation && (

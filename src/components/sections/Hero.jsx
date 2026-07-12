@@ -1,9 +1,3 @@
-// Background Grainient-nya sekarang global (lihat components/SiteBackground.jsx),
-// jadi section ini isinya cuma teks doang, backgroundnya transparan
-// (nembus ke grainient yang fixed di belakang).
-//
-// Pakai h-svh (bukan h-screen/100vh) biar di browser HP gak kepotong sama
-// toolbar address bar yang collapse/expand pas discroll.
 export default function Hero() {
   return (
     <section

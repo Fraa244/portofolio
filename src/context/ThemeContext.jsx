@@ -2,8 +2,6 @@ import { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext(null);
 
-// Cek preferensi awal: localStorage dulu (biar keinget tiap buka lagi),
-// kalau belum pernah diset, ikutin preferensi OS/browser user.
 function getInitialTheme() {
   const saved = localStorage.getItem('theme');
   if (saved === 'light' || saved === 'dark') return saved;
@@ -14,8 +12,6 @@ function getInitialTheme() {
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(getInitialTheme);
 
-  // Setiap theme berubah: tempel/lepas class "dark" di <html> (dibaca Tailwind)
-  // dan simpan pilihannya ke localStorage.
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
@@ -31,7 +27,6 @@ export function ThemeProvider({ children }) {
   );
 }
 
-// Hook biar gampang dipanggil di komponen mana pun: const { theme, toggleTheme } = useTheme();
 export function useTheme() {
   const ctx = useContext(ThemeContext);
   if (!ctx) throw new Error('useTheme harus dipakai di dalam <ThemeProvider>');

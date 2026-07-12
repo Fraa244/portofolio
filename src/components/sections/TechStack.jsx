@@ -11,8 +11,6 @@ import {
 } from 'react-icons/si';
 import BorderGlow from '../ReactBits/BorderGlow';
 
-// Ubah hex jadi format "H S L" (pisah spasi) -- itu format yang dipake
-// prop glowColor di BorderGlow.
 function hexToHslString(hex) {
   const r = parseInt(hex.slice(1, 3), 16) / 255;
   const g = parseInt(hex.slice(3, 5), 16) / 255;
@@ -33,8 +31,6 @@ function hexToHslString(hex) {
   return `${Math.round(h * 360)} ${Math.round(s * 100)} ${Math.round(l * 100)}`;
 }
 
-// TAMBAH / HAPUS / GANTI item di sini buat nyesuain tech stack kamu sendiri.
-// "color" dipakai buat warna icon-nya SEKALIGUS warna glow pas di-hover.
 const TECH_STACK = [
   { name: 'HTML5', Icon: SiHtml5, color: '#E34F26' },
   { name: 'CSS3', Icon: SiCss, color: '#1572B6' },

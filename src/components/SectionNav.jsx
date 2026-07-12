@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import { FiList, FiX } from 'react-icons/fi';
 import LineSidebar from './ReactBits/LineSidebar';
 
-// Urutan section di halaman -- kalau nambah/hapus/ubah urutan section di
-// App.jsx, samain juga daftar ini.
 const SECTIONS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About Me' },
@@ -15,11 +13,8 @@ const SECTIONS = [
 
 export default function SectionNav() {
   const [activeIndex, setActiveIndex] = useState(0);
-  // Defaultnya OFF -- panel sidebar-nya gak nongol sampe user sendiri yang buka
   const [isOpen, setIsOpen] = useState(false);
 
-  // Scroll-spy: pantengin section mana yang porsinya paling banyak keliatan
-  // di layar sekarang, terus nyalain item yang sesuai di sidebar.
   useEffect(() => {
     const sectionEls = SECTIONS.map(s => document.getElementById(s.id));
 
@@ -52,9 +47,7 @@ export default function SectionNav() {
   };
 
   return (
-    // Cuma muncul di layar gede (lg+) -- di HP/tablet ruang terlalu sempit.
     <div className="hidden lg:flex lg:flex-col lg:items-end gap-2 fixed right-6 top-28 z-30">
-      {/* Tombol toggle -- selalu keliatan, buat nyala/matiin panel sidebar-nya */}
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         className="flex items-center justify-center w-10 h-10 rounded-full bg-black/25 backdrop-blur-md border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-colors duration-200 cursor-pointer"

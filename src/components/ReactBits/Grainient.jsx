@@ -99,8 +99,6 @@ void main(){
 `;
 
 
-// Keep renderer/program alive across re-renders so Effect 2 can update
-// uniforms without ever rebuilding the WebGL context.
 const ctxMap = new WeakMap();
 
 const Grainient = ({
@@ -131,7 +129,6 @@ const Grainient = ({
 }) => {
   const containerRef = useRef(null);
 
-  // Effect 1: build WebGL context once, pause when offscreen / tab hidden
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -239,9 +236,8 @@ const Grainient = ({
       ctxMap.delete(container);
       try { container.removeChild(canvas); } catch { /* ignore */ }
     };
-  }, []); // renderer created once
+  }, []); 
 
-  // Effect 2: sync props to uniforms — zero GPU cost, no teardown
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;

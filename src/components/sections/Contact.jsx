@@ -1,27 +1,23 @@
 import { useState } from 'react';
 import { FiSend } from 'react-icons/fi';
 
-// Diisi lewat file .env (lihat .env.example) -- JANGAN taruh URL webhook
-// langsung di sini kalau repo-nya bakal di-push ke GitHub publik.
 const WEBHOOK_URL = import.meta.env.VITE_DISCORD_WEBHOOK_URL;
 
 const INITIAL_FORM = { name: '', email: '', message: '', company: '' };
 
 export default function Contact() {
   const [form, setForm] = useState(INITIAL_FORM);
-  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [status, setStatus] = useState('idle'); 
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
-    if (status !== 'idle') setStatus('idle'); // reset pesan sukses/error pas mulai ngetik lagi
+    if (status !== 'idle') setStatus('idle'); 
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Honeypot: field ini disembunyiin dari user beneran lewat CSS.
-    // Kalau keisi, kemungkinan besar itu bot -- diem-diem aja, jangan kirim.
     if (form.company) {
       setStatus('success');
       setForm(INITIAL_FORM);
@@ -83,7 +79,6 @@ export default function Contact() {
         </p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          {/* Honeypot anti-bot -- kosong & gak keliatan buat user beneran */}
           <input
             type="text"
             name="company"

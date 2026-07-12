@@ -8,18 +8,12 @@ import BeforeAfterSlider from '../BeforeAfterSlider';
 import TiltedCard from '../TiltedCard';
 import { useModal } from '../../context/ModalContext';
 
-// KOMPONEN CELL (CHUNK) - Dibungkus React.memo agar tidak re-render saat scroll
-// Catatan: di react-window v2, props tambahan (cellProps) langsung nempel
-// di sini, ga dibungkus object "data" kayak versi lama.
 const Cell = React.memo(({ columnIndex, rowIndex, style, projects, columns, setActiveDetailProject }) => {
   const itemIndex = rowIndex * columns + columnIndex;
   const project = projects[itemIndex];
 
-  // PROTEKSI UTAMA: Jika index melebihi jumlah data (kosong di baris terakhir),
-  // langsung return null agar React tidak crash / whitescreen.
   if (!project) return null;
 
-  // Sesuaikan style absolut bawaan react-window untuk memberi jarak (gap) antar card
   const adjustedStyle = {
     ...style,
     left: `${parseFloat(style.left) + 12}px`,
@@ -60,7 +54,6 @@ const Cell = React.memo(({ columnIndex, rowIndex, style, projects, columns, setA
   );
 });
 
-// Set display name untuk kebutuhan debugging React
 Cell.displayName = 'ProjectGridCell';
 
 export default function DesignProjects() {
@@ -74,7 +67,6 @@ export default function DesignProjects() {
   }, [showAllModal, activeDetailProject, setIsModalOpen]);
   const [sizeRef, { width: modalWidth, height: modalHeight }] = useElementSize();
 
-  // Efek 3D Tilt Modal Detail
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotateX = useTransform(y, [-0.5, 0.5], [12, -12]);
@@ -93,7 +85,6 @@ export default function DesignProjects() {
     y.set(0);
   };
 
-  // Bungkus data dengan useMemo agar tidak di-recreate di setiap render
   const allProjects = useMemo(() => [
     { id: 1, title: "Fake Design Project", desc: "Leading full-stack developers specializing in custom website build, security systems, and global backend architectures.", img: "/images/DESIGN 1.webp", isManipulation: false },
     { id: 2, title: "Photo Manipulation Project", desc: "Advanced asset extraction, expert shadow casting, and premium cinematic color grading integration for commercial design look.", beforeImg: "/images/BEFORE 1.webp", afterImg: "/images/AFTER 1.webp", isManipulation: true },
@@ -135,7 +126,6 @@ export default function DesignProjects() {
   return (
     <div id="design-projects" className="snap-section min-h-svh flex flex-col justify-center items-center text-white selection:bg-purple-500/30 py-16 relative overflow-hidden">
       
-      {/* HEADER */}
       <div className="w-full max-w-6xl px-6 sm:px-8 relative mb-6 flex flex-col items-center gap-4 sm:block">
         <div className="text-center">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight bg-gradient-to-b from-white to-slate-400 bg-clip-text text-transparent drop-shadow-md">
@@ -151,14 +141,12 @@ export default function DesignProjects() {
         </button>
       </div>
 
-      {/* INFINITE CAROUSEL UTAMA */}
       {!showAllModal && (
         <div className="w-full">
           <InfiniteCarousel onProjectSelect={(proj) => setActiveDetailProject(proj)} />
         </div>
       )}
 
-      {/* MODAL SHOW ALL (DENGAN TEKNIK CHUNK/VIRTUAL RENDERING) */}
       {showAllModal && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#05050a] p-4 md:p-6 overflow-hidden">
           <div className="relative bg-slate-950 border border-slate-900 w-full max-w-5xl my-auto p-6 md:p-8 rounded-3xl shadow-2xl flex flex-col h-[85svh]">
@@ -175,17 +163,15 @@ export default function DesignProjects() {
               <p className="text-slate-500 text-sm mt-1">A curated list of all my technical and creative designs ({allProjects.length} items).</p>
             </div>
 
-            {/* CONTAINER KHUSUS UNTUK CHUNK VIRTUAL RENDERING */}
             <div ref={sizeRef} className="flex-1 w-full overflow-hidden">
               {modalWidth > 0 && modalHeight > 0 && (() => {
-                // Mengatur breakpoint jumlah kolom secara dinamis berdasarkan lebar modal
                 let columns = 3;
                 if (modalWidth < 640) columns = 1;
                 else if (modalWidth < 768) columns = 2;
 
                 const rows = Math.ceil(allProjects.length / columns);
                 const columnWidth = Math.floor(modalWidth / columns);
-                const rowHeight = 250; // Tinggi card disesuaikan agar pas
+                const rowHeight = 250; 
 
                 return (
                   <Grid
@@ -206,7 +192,6 @@ export default function DesignProjects() {
         </div>
       )}
 
-      {/* DETAIL MODAL FULLSIZE */}
       {activeDetailProject && (
         <div className="fixed inset-0 z-50 bg-[#05050a] flex flex-col md:flex-row items-center justify-center p-0">
           <button 

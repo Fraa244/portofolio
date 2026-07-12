@@ -4,7 +4,6 @@ import ProfileCard from '../ReactBits/ProfileCard';
 import avatar from '../ReactBits/profile-avatar.jpg';
 import avatarMini from '../ReactBits/profile-avatar-mini.jpg';
 
-// GANTI dua link ini sesuai akun kamu sendiri:
 const GITHUB_URL = 'https://github.com/Fraa244';
 const GMAIL_ADDRESS = 'efraimej3@gmail.com';
 
@@ -15,13 +14,11 @@ export default function AboutMe() {
       className="snap-section relative w-full min-h-svh flex items-center py-20 sm:py-24 px-6 sm:px-10"
     >
       <div className="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-        {/* Kiri: teks bio */}
         <div className="text-center md:text-left">
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight drop-shadow-lg mb-5 sm:mb-6">
             ABOUT ME
           </h2>
 
-          {/* Placeholder -- ganti sama bio asli kamu */}
           <p className="text-white/80 text-base sm:text-lg leading-relaxed max-w-md mx-auto md:mx-0 mb-8 sm:mb-9 drop-shadow-md">
             I'm a design &amp; development enthusiast who enjoys turning ideas into
             clean, functional digital experiences — from crafting visuals to
@@ -59,8 +56,7 @@ export default function AboutMe() {
             </a>
           </div>
         </div>
-
-        {/* Kanan: ProfileCard (efek hover-tilt + holo dari ReactBits) */}
+        
         <div className="flex justify-center md:justify-end">
           <div className="w-full max-w-[380px]">
             <ProfileCard

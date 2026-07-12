@@ -50,10 +50,6 @@ const LineSidebar = ({
   const rafRef = useRef(null);
   const lastRef = useRef(0);
   const [internalActiveIndex, setInternalActiveIndex] = useState(defaultActive);
-  // Kalau prop activeIndex dikasih (controlled), itu yang menang -- dipakai
-  // buat nyinkronin highlight sidebar sama section yang lagi keliatan di
-  // layar pas discroll. Kalau enggak dikasih, jalan kayak semula (nentuin
-  // sendiri dari klik item).
   const activeIndex = controlledActiveIndex ?? internalActiveIndex;
   const activeRef = useRef(activeIndex);
   const smoothingRef = useRef(smoothing);
@@ -61,9 +57,6 @@ const LineSidebar = ({
   activeRef.current = activeIndex;
   smoothingRef.current = smoothing;
 
-  // Single rAF loop that eases every item's --effect toward its target using
-  // frame-rate independent exponential smoothing, so color, shift and scale
-  // all move together without staggering CSS transitions.
   const runFrame = useCallback(now => {
     const dt = Math.min((now - lastRef.current) / 1000, 0.05);
     lastRef.current = now;
